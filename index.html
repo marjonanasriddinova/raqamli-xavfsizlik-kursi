@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raqamli xavfsizlik kursi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🛡️ RAQAMLI XAVFSIZLIK</h1>
+    <p>Bilimingizni oshiring, internetda xavfsiz bo‘ling!</p>
+    <nav>
+        <a href="#home">Bosh sahifa</a>
+        <a href="#about">Kurs haqida</a>
+        <a href="#modules">Modullar</a>
+    </nav>
+</header>
+
+<main>
+<section id="student-registration">
+    <h2>👩‍🎓 O‘quvchini ro‘yxatdan o‘tkazish</h2>
+
+    <p>Kursni boshlash uchun ma’lumotlaringizni kiriting.</p>
+
+    <input
+        type="text"
+        id="student-name"
+        placeholder="Ism va familiyangizni kiriting"
+    >
+
+    <button onclick="startCourse()">
+        🚀 Kursni boshlash
+    </button>
+
+    <p id="registration-message"></p>
+</section>
+    <section id="home" class="hero">
+        <h2>Raqamli dunyoda xavfsiz bo‘ling!</h2>
+        <p>Internet xavflarini aniqlash va shaxsiy ma’lumotlarni himoya qilishni o‘rganing.</p>
+        <a href="#modules" class="main-button">Kursni boshlash →</a>
+    </section>
+
+    <section id="about">
+        <h2>Kurs haqida</h2>
+        <p>Ushbu kurs uchta modul, nazariy darslar, amaliy mashqlar va interaktiv testlardan iborat.</p>
+    </section>
+
+    <section id="modules">
+        <h2>📚 O‘quv modullari</h2>
+
+        <div class="module-container">
+
+            <div class="module-card">
+                <div class="module-icon">🔐</div>
+                <h3>1-modul</h3>
+                <h4>Parol va akkaunt xavfsizligi</h4>
+                <p>Kuchli parol yaratish va akkauntni himoyalash.</p>
+                <button onclick="openModule(1)">Darsni o‘rganish</button>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">🎣</div>
+                <h3>2-modul</h3>
+                <h4>Phishing va internet firibgarligi</h4>
+                <p>Soxta xabarlar va xavfli havolalarni aniqlash.</p>
+                <button onclick="openModule(2)">Darsni o‘rganish</button>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">🔒</div>
+                <h3>3-modul</h3>
+                <h4>Shaxsiy ma’lumotlar himoyasi</h4>
+                <p>Internetda shaxsiy ma’lumotlarni asrash.</p>
+                <button onclick="openModule(3)">Darsni o‘rganish</button>
+            </div>
+
+        </div>
+        <div class="module-card">
+    <h3>🛡️ 4-modul: Qurilmalar xavfsizligi</h3>
+    <p>Telefon va kompyuterni zararli dasturlardan himoyalashni o‘rganing.</p>
+    <button onclick="openModule(4)">Darsni boshlash</button>
+</div>
+    </section>
+
+    <section id="lesson" class="lesson-section">
+        <h2 id="lesson-title">📖 Dars mavzusi</h2>
+        <p id="lesson-text">O‘rganish uchun yuqoridagi modullardan birini tanlang.</p>
+
+        <div id="lesson-content"></div>
+    </section>
+
+    <section id="quiz" class="quiz-section" hidden>
+        <h2>📝 Bilimingizni sinab ko‘ring</h2>
+        <p id="question-number"></p>
+       <h3 id="question"></h3>
+
+<div id="timer">
+    ⏳ Qolgan vaqt: 30 soniya
+</div>
+        <div id="answers"></div>
+        <p id="feedback" aria-live="polite"></p>
+        <button id="next-button" onclick="nextQuestion()" hidden>Keyingi savol →</button>
+        <h3 id="result"></h3>
+    </section>
+
+<section id="progress">
+    <h2>📊 Mening o‘quv natijalarim</h2>
+
+    <div class="progress-box">
+        <h3>Kursni o‘zlashtirish</h3>
+        <div class="progress-bar">
+            <div id="progress-fill"></div>
+        </div>
+        <p id="progress-text">0% bajarildi</p>
+    </div>
+
+    <div class="stats-container">
+        <div class="stat-card">
+            <h3 id="completed-count">0</h3>
+            <p>Yakunlangan testlar</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="total-score">0</h3>
+            <p>Jami to‘g‘ri javoblar</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="average-score">0%</h3>
+            <p>O‘rtacha natija</p>
+        </div>
+    </div>
+
+    <h3>Modullar natijasi</h3>
+    <div id="module-results"></div>
+
+    <button onclick="resetProgress()" class="reset-button">
+        Natijalarni tozalash
+    </button>
+</section>
+
+<!-- 8-DARS: FIKR-MULOHAZA -->
+<section id="feedback-section">
+    <h2>💬 Kurs haqida fikringiz</h2>
+    <p>Kursimizni yaxshilashga yordam bering!</p>
+
+    <form id="feedback-form">
+        <label for="student-name">Ismingiz:</label>
+        <input type="text" id="student-name"
+               placeholder="Ismingizni kiriting" required>
+
+        <label for="course-rating">Kursga baho bering:</label>
+        <select id="course-rating" required>
+            <option value="">Bahoni tanlang</option>
+            <option value="5">⭐⭐⭐⭐⭐ A'lo</option>
+            <option value="4">⭐⭐⭐⭐ Yaxshi</option>
+            <option value="3">⭐⭐⭐ Qoniqarli</option>
+            <option value="2">⭐⭐ Yomon</option>
+            <option value="1">⭐ Juda yomon</option>
+        </select>
+
+        <label for="feedback-message">Fikr va takliflaringiz:</label>
+        <textarea id="feedback-message"
+                  placeholder="Fikringizni yozing..."
+                  required></textarea>
+
+        <button type="submit">Fikrni yuborish</button>
+    </form>
+
+    <p id="feedback-status" aria-live="polite"></p>
+</section>
+
+<!-- SUS SO'ROVNOMASI -->
+<section id="sus-section">
+    <h2>📋 SUS — Foydalanish qulayligini baholash</h2>
+
+    <p>
+        Quyidagi fikrlarni o‘qing va kursimizga qanchalik
+        qo‘shilishingizni belgilang.
+    </p>
+
+    <p><b>1</b> — Mutlaqo qo‘shilmayman,
+       <b>5</b> — To‘liq qo‘shilaman.</p>
+
+    <form id="sus-form">
+        <div id="sus-questions"></div>
+
+        <button type="submit">So‘rovnomani yakunlash</button>
+    </form>
+
+    <div id="sus-result" aria-live="polite"></div>
+</section>
+<section id="teacher-panel">
+    <h2>👩‍🏫 O‘qituvchi paneli</h2>
+    <p>Ushbu bo‘lim orqali kurs natijalari va o‘quvchilar fikrlarini kuzatish mumkin.</p>
+
+    <div class="teacher-actions">
+        <button onclick="showTeacherResults()">📊 Natijalarni ko‘rish</button>
+        <button onclick="showAllStudents()">
+    👩‍🎓 Barcha o‘quvchilar
+</button>
+        <button onclick="showFeedback()">💬 Fikrlarni ko‘rish</button>
+        <button onclick="showSusResult()">📋 SUS natijasini ko‘rish</button>
+    </div>
+
+    <div id="teacher-results">
+        <p>Kerakli tugmani bosing. Natijalar shu yerda ko‘rinadi.</p>
+    </div>
+</section>
+<section id="certificate-section">
+    <h2>🏆 Mening sertifikatim</h2>
+
+    <p>4 ta modulni yakunlang va sertifikatingizni oling.</p>
+
+    <button onclick="generateCertificate()">
+        🎓 Sertifikatni yaratish
+    </button>
+
+    <div id="certificate-result"></div>
+</section>
+</main>
+
+<footer>
+    <p>© 2026 Raqamli xavfsizlik o‘quv kursi</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSafe | Raqamli xavfsizlik</title>
+</head>
+<body>
+
+    <h1>CyberSafe</h1>
+    <p>Raqamli dunyoda xavfsiz bo'ling!</p>
+
+</body>
+</html>
+
+
